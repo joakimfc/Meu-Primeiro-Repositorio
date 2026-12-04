@@ -3,6 +3,9 @@
 Ambiente e exercicios praticos (versionamento com git/gh e agentes de IA).
 Tutorial do professor: https://github.com/alexlopespereira/idp_governodigital/blob/main/exercicios/tutorial_aluno.md
 
+## Maquina nova
+Veja `MAQUINA_NOVA.md` e rode `bash aula1/setup_wsl.sh` (Windows + WSL2).
+
 ## Setup (uma vez no semestre)
 Rode `bash aula1/verificar_ambiente.sh` para ver o que falta.
 Python 3.9+, git (com nome/email), gh autenticado, CLI `autograde` (`autograde login`, `autograde perfil`).
