@@ -4,7 +4,7 @@ Ambiente e exercicios praticos (versionamento com git/gh e agentes de IA).
 Tutorial do professor: https://github.com/alexlopespereira/idp_governodigital/blob/main/exercicios/tutorial_aluno.md
 
 ## Maquina nova
-Veja `MAQUINA_NOVA.md` e rode `bash aula1/setup_wsl.sh` (Windows + WSL2).
+Veja `MAQUINA_NOVA.md` (Windows nativo, PowerShell 64 bits).
 
 ## Setup (uma vez no semestre)
 Rode `bash aula1/verificar_ambiente.sh` para ver o que falta.

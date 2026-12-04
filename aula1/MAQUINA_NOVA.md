@@ -1,49 +1,48 @@
-# Maquina nova (Windows + WSL2) - Aulas 1 e 2
+# Maquina nova (Windows nativo, PowerShell 64 bits) - Aulas 1 e 2
 
-Os exercicios 1.x e 2.x ja foram feitos; falta so reconfigurar o ambiente.
-Fonte: tutorial_aluno.md do professor + slides das Aulas 1 e 2 (instalacao do Claude Code).
+Segue a Parte 1 do tutorial do professor (tutorial_aluno.md) e os slides da Aula 2.
+Testado em 04/12/2026: `autograde doctor` passou em todos os itens.
 
-## 1. No Windows (PowerShell como administrador, uma vez)
+Cuidados no PowerShell 5.1: nao existe `&&` (um comando por linha); use o
+"Windows PowerShell" sem `(x86)` (o instalador do Claude Code recusa o de 32 bits);
+trabalhe em `C:\Users\<voce>` (nao em `C:\Windows\system32`, que e a pasta quando se abre como administrador).
+
+## 1. Instalar
 ```powershell
-wsl --install -d Ubuntu
+winget install -e --id Python.Python.3.12
+winget install -e --id Git.Git
+winget install -e --id GitHub.cli
+irm https://claude.ai/install.ps1 | iex
 ```
-Reinicie, abra o app "Ubuntu" e crie usuario/senha. Opcional (editor): VS Code + extensao "WSL".
+Adicione `C:\Users\<voce>\.local\bin` ao PATH do usuario (o instalador avisa) e abra um PowerShell novo.
+Confira: `python --version`, `git --version`, `gh --version`, `claude --version`.
 
-## 2. Dentro do Ubuntu (WSL)
-Trabalhe no sistema de arquivos do Linux (`~`), nao em `/mnt/c` (mais rapido e sem problemas de permissao).
-```bash
+## 2. Configurar git e gh
+```powershell
+git config --global user.name "Seu Nome"
+git config --global user.email "26204151@aluno.idp.edu.br"
+gh auth login
+```
+(GitHub.com, HTTPS, Yes, Login with a web browser)
+
+## 3. CLI autograde
+```powershell
 cd ~
-git clone https://github.com/joakimfc/Meu-Primeiro-Repositorio.git
-cd Meu-Primeiro-Repositorio
-GIT_NAME="Seu Nome" GIT_EMAIL="26204151@aluno.idp.edu.br" bash aula1/setup_wsl.sh
+git clone https://github.com/alexlopespereira/autograde-idp.git
+cd autograde-idp
+pip install -e .
+pip install pyyaml
 ```
-O script instala git, Python 3 (+venv), `gh`, Claude Code e a CLI `autograde`
-(em `~/autograde-idp`, usando venv). Ele pode ser repetido sem problema.
-Se o clone pedir login, faca antes o passo 3 e depois o clone (ou use `gh repo clone`).
+O `pyproject.toml` do professor nao declara `pyyaml`, mas o codigo importa `yaml`.
+Atualizar (ex.: exercicio 2.1 exige >= 0.4.0): `git pull` e `pip install -e . --upgrade` dentro de `autograde-idp`.
 
-## 3. Passos interativos (nao automatizaveis)
-| Ordem | Comando | Observacao |
-|---|---|---|
-| 1 | `source ~/.bashrc` | carrega o PATH |
-| 2 | `gh auth login` | GitHub.com, HTTPS, Yes, browser |
-| 3 | `claude` | login com conta Claude Pro/Max (ou API) |
-| 4 | `autograde login` | conta Google **institucional** |
-| 5 | `autograde perfil` | grava o github_username (so uma vez) |
-| 6 | `autograde doctor` | diagnostico completo |
-| 7 | `bash aula1/verificar_ambiente.sh` | checklist local |
-
-## 4. Atualizar o autograder (o 2.1 exige >= 0.4.0; o setup ja instala a 0.9.0)
-```bash
-cd ~/autograde-idp && git pull && .venv/bin/pip install -e . --upgrade
+## 4. Login e conferencia
+```powershell
+autograde login      # conta Google do roster, codigo em google.com/device
+autograde perfil     # grava o github_username (so uma vez)
+autograde whoami
+autograde doctor     # rode dentro de um repo SEU; no clone do professor o item "repo pertence a voce" falha
 ```
 
-## 5. Opcionais vistos nas aulas
-- Codex (OpenAI): `npm i -g @openai/codex` (precisa de Node.js) - a Aula 2 recomenda usar os dois agentes.
-- Skill `/grill-me` (Aula 3): dentro do `claude`, peca "instale esta skill pra mim
-  https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me".
-- Checkouts paralelos (Aula 3): `git clone <repo> projeto-slot-1`, `-2`, `-3`, um agente por pasta.
-
-## Notas do teste do script (Ubuntu 24.04 limpo em Docker)
-- Testados: pacotes, `gh` (plano B via apt), identidade do git, `autograde` (0.9.0 + `autograde doctor`) e repeticao do script.
-- Nao testados: instalador do Claude Code e repositorio oficial do `gh` (bloqueados pelo proxy do ambiente de teste).
-- O `pyproject.toml` do `autograde-idp` nao declara `pyyaml`; o script instala o pacote para evitar `ModuleNotFoundError: yaml`. Vale avisar o professor.
+## 5. Claude Code
+Rode `claude` e faca o login. Validar exercicios (`autograde validar <id>`) deve ser feito fora do terminal do agente.
