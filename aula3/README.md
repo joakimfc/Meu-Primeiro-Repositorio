@@ -13,6 +13,7 @@ Todos os scripts sao para **Windows PowerShell 64 bits**, sem WSL/Docker.
 | 2 assistentes de IA de modelos diferentes | parte B (pesquisador x auditor) | contas em 2 entre Gemini, ChatGPT, Claude.ai (Deep Research ativado no 1o) |
 | Repo publico do exercicio com 8 arquivos | entrega | `aula3\novo_exercicio_2_1.ps1` |
 | Checkouts paralelos (aula, nao pontuado) | produtividade | `aula3\slots.ps1` + `aula3\AGENTS.md` |
+| Terminal WezTerm + **herdr** (Aula 2, slides 39-43) | um agente por painel, sessao sobrevive ao fechar a janela | `aula2\instalar_terminal.ps1` (ver `aula2\README.md`) |
 
 Atencao: a skill `grill-me` so contem "chame a skill `grilling`". Se voce pedir ao Claude para instalar
 apenas a URL do `grill-me` (como no slide 58), a `grilling` pode ficar de fora e o `/grill-me` nao funciona.
